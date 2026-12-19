@@ -1,1 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CandyVerse AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#130d1c;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#21142d;text-align:center;border-bottom:1px solid #59346d}
+h1{color:#f5a0df;margin:0}
+header p{color:#c8afd0}
+main{padding:20px;max-width:650px;margin:auto}
+h2{color:#f5a0df}
+.characters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.character{background:#291b37;border-radius:15px;padding:18px;text-align:center;border:1px solid #57366b}
+.avatar{font-size:55px}
+button{background:#e85bb7;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
+#chat{display:none;background:#291b37;padding:15px;border-radius:15px;margin-top:20px}
+#messages{height:200px;overflow:auto;margin-bottom:12px}
+input{width:100%;padding:13px;border-radius:9px;border:0;margin-bottom:10px}
+.message{background:#43294e;padding:10px;border-radius:10px;margin:8px 0}
+footer{text-align:center;color:#9c86a8;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🍬 CandyVerse AI</h1>
+<p>Tu universo de personajes virtuales</p>
+</header>
+<main>
+<h2>Conocé a tus personajes</h2>
+<div class="characters">
+<div class="character">
+<div class="avatar">🍓</div>
+<h3>Frutilla</h3>
+<p>Divertida, atrevida y espontánea.</p>
+<button onclick="openChat('Frutilla')">Conversar</button>
+</div>
+<div class="character">
+<div class="avatar">🌙</div>
+<h3>Luna</h3>
+<p>Misteriosa, dulce y romántica.</p>
+<button onclick="openChat('Luna')">Conversar</button>
+</div>
+<div class="character">
+<div class="avatar">🔥</div>
+<h3>Ámbar</h3>
+<p>Segura, inteligente y apasionada.</p>
+<button onclick="openChat('Ámbar')">Conversar</button>
+</div>
+<div class="character">
+<div class="avatar">💎</div>
+<h3>Crystal</h3>
+<p>Creativa y enigmática.</p>
+<button onclick="openChat('Crystal')">Conversar</button>
+</div>
+</div>
+<section id="chat">
+<h2 id="person"></h2>
+<div id="messages">
+<div class="message">¡Hola! Me alegra conocerte. 😊</div>
+</div>
+<input id="message" placeholder="Escribí tu mensaje...">
+<button onclick="sendMessage()">Enviar</button>
+<button onclick="closeChat()">Cerrar</button>
+</section>
+</main>
+<footer>© 2026 CandyVerse AI</footer>
+<script>
+function openChat(name){
+document.getElementById('chat').style.display='block';
+document.getElementById('person').textContent='Chat con '+name;
+document.getElementById('chat').scrollIntoView({behavior:'smooth'});
+}
+function sendMessage(){
+let input=document.getElementById('message');
+if(!input.value.trim())return;
+let msg=document.createElement('div');
+msg.className='message';
+msg.textContent='Vos: '+input.value;
+document.getElementById('messages').appendChild(msg);
+input.value='';
+}
+function closeChat(){
+document.getElementById('chat').style.display='none';
+}
+</script>
+</body>
+</html>
+
