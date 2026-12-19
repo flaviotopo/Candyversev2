@@ -3,85 +3,140 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CandyVerse AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#130d1c;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#21142d;text-align:center;border-bottom:1px solid #59346d}
-h1{color:#f5a0df;margin:0}
-header p{color:#c8afd0}
-main{padding:20px;max-width:650px;margin:auto}
-h2{color:#f5a0df}
-.characters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.character{background:#291b37;border-radius:15px;padding:18px;text-align:center;border:1px solid #57366b}
-.avatar{font-size:55px}
-button{background:#e85bb7;color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:bold}
-#chat{display:none;background:#291b37;padding:15px;border-radius:15px;margin-top:20px}
-#messages{height:200px;overflow:auto;margin-bottom:12px}
-input{width:100%;padding:13px;border-radius:9px;border:0;margin-bottom:10px}
-.message{background:#43294e;padding:10px;border-radius:10px;margin:8px 0}
-footer{text-align:center;color:#9c86a8;padding:25px}
+body{margin:0;background:#100b19;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:linear-gradient(120deg,#32163f,#171024)}
+h1{color:#ff8cdb;margin:0;font-size:30px}
+header p{color:#d5b6dc}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;background:#1c1428;position:sticky;top:0}
+nav a{color:#ffc0e8;text-decoration:none;font-size:13px}
+main{max-width:850px;margin:auto;padding:20px}
+h2{color:#ff9bdf}
+.hero{padding:35px 20px;text-align:center;background:linear-gradient(135deg,#59215d,#251638);border-radius:20px;margin-bottom:25px}
+.hero p{color:#e8d6ed;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#24182f;border:1px solid #583464;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:18px}
+.avatar{height:160px;display:flex;align-items:center;justify-content:center;font-size:85px;background:radial-gradient(circle,#704276,#291a3c)}
+.card h3{color:#ffabe5;margin-bottom:5px}
+.card p{color:#cdbbd5;font-size:13px;padding:0 10px}
+button{border:0;background:linear-gradient(100deg,#ed54b5,#a34cdb);color:white;padding:12px 19px;border-radius:12px;font-weight:bold;cursor:pointer}
+section{margin:30px 0}
+#chat{display:none;background:#251a31;padding:18px;border-radius:18px}
+#messages{height:220px;overflow:auto;background:#170f20;padding:10px;border-radius:12px;margin:12px 0}
+.msg{padding:10px;background:#463052;border-radius:12px;margin:7px 0}
+input{width:100%;padding:14px;border:1px solid #65416f;background:#170f20;color:white;border-radius:10px;margin:8px 0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{background:#261a33;border-radius:16px;padding:18px;border:1px solid #644074}
+.plan h3{color:#ff9bdf}
+footer{text-align:center;color:#a994b5;padding:30px}
+.small{font-size:11px;color:#aa96b5}
 </style>
 </head>
 <body>
 <header>
 <h1>🍬 CandyVerse AI</h1>
-<p>Tu universo de personajes virtuales</p>
+<p>Tu universo de acompañantes virtuales</p>
 </header>
+<nav>
+<a href="#personajes">Personajes</a>
+<a href="#galeria">Galería</a>
+<a href="#planes">Membresías</a>
+</nav>
 <main>
-<h2>Conocé a tus personajes</h2>
-<div class="characters">
-<div class="character">
+<div class="hero">
+<h2>Bienvenido a CandyVerse</h2>
+<p>Conocé personajes únicos, conversá y descubrí un universo virtual lleno de personalidad.</p>
+<button onclick="document.getElementById('personajes').scrollIntoView()">Explorar personajes</button>
+</div>
+
+<section id="personajes">
+<h2>✨ Nuestros personajes</h2>
+<div class="grid">
+<div class="card">
 <div class="avatar">🍓</div>
 <h3>Frutilla</h3>
 <p>Divertida, atrevida y espontánea.</p>
 <button onclick="openChat('Frutilla')">Conversar</button>
 </div>
-<div class="character">
+<div class="card">
 <div class="avatar">🌙</div>
 <h3>Luna</h3>
 <p>Misteriosa, dulce y romántica.</p>
 <button onclick="openChat('Luna')">Conversar</button>
 </div>
-<div class="character">
+<div class="card">
 <div class="avatar">🔥</div>
 <h3>Ámbar</h3>
 <p>Segura, inteligente y apasionada.</p>
 <button onclick="openChat('Ámbar')">Conversar</button>
 </div>
-<div class="character">
+<div class="card">
 <div class="avatar">💎</div>
 <h3>Crystal</h3>
 <p>Creativa y enigmática.</p>
 <button onclick="openChat('Crystal')">Conversar</button>
 </div>
 </div>
+</section>
+
 <section id="chat">
 <h2 id="person"></h2>
 <div id="messages">
-<div class="message">¡Hola! Me alegra conocerte. 😊</div>
+<div class="msg">¡Hola! Bienvenido a nuestra conversación. 😊</div>
 </div>
 <input id="message" placeholder="Escribí tu mensaje...">
-<button onclick="sendMessage()">Enviar</button>
-<button onclick="closeChat()">Cerrar</button>
+<button onclick="sendMessage()">Enviar mensaje</button>
+<button onclick="closeChat()">Cerrar chat</button>
+<p class="small">Demostración: todavía no está conectado a un servicio de inteligencia artificial.</p>
+</section>
+
+<section id="galeria">
+<h2>🖼️ Galería de personajes</h2>
+<p>Próximamente: imágenes 3D generadas por inteligencia artificial.</p>
+</section>
+
+<section id="planes">
+<h2>💎 Elegí tu membresía</h2>
+<div class="plans">
+<div class="plan">
+<h3>Gratis</h3>
+<p>Personajes iniciales</p>
+<p>Chat de demostración</p>
+<p>Acceso básico</p>
+<button onclick="alert('Plan gratuito seleccionado')">Comenzar</button>
+</div>
+<div class="plan">
+<h3>Premium</h3>
+<p>Conversaciones ampliadas</p>
+<p>Galerías exclusivas</p>
+<p>Personalización avanzada</p>
+<button onclick="alert('La suscripción estará disponible próximamente')">Próximamente</button>
+</div>
+</div>
 </section>
 </main>
-<footer>© 2026 CandyVerse AI</footer>
+<footer>
+CandyVerse AI © 2026
+<p>Plataforma de personajes virtuales. Acceso +18.</p>
+</footer>
 <script>
 function openChat(name){
 document.getElementById('chat').style.display='block';
-document.getElementById('person').textContent='Chat con '+name;
+document.getElementById('person').textContent='Conversando con '+name;
 document.getElementById('chat').scrollIntoView({behavior:'smooth'});
 }
 function sendMessage(){
 let input=document.getElementById('message');
 if(!input.value.trim())return;
 let msg=document.createElement('div');
-msg.className='message';
+msg.className='msg';
 msg.textContent='Vos: '+input.value;
 document.getElementById('messages').appendChild(msg);
 input.value='';
+document.getElementById('messages').scrollTop=99999;
 }
 function closeChat(){
 document.getElementById('chat').style.display='none';
@@ -89,4 +144,3 @@ document.getElementById('chat').style.display='none';
 </script>
 </body>
 </html>
-
